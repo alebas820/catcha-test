@@ -12,6 +12,7 @@ const sessionSecret = process.env.CATCHA_SESSION_SECRET || (!process.env.NODE_EN
 const dataDirectory = path.resolve(process.env.CATCHA_DATA_DIR || path.join(root,"data"));
 const store=new Store({
   databaseUrl:process.env.DATABASE_URL,
+  migrationDatabaseUrl:process.env.DATABASE_URL_UNPOOLED,
   root,
   dataDirectory,
   production:Boolean(process.env.NODE_ENV==="production")

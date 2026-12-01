@@ -5,19 +5,24 @@ const {Pool}=require("pg");
 
 function nowIso(){return new Date().toISOString();}
 
+function poolOptions(connectionString,max=Number(process.env.DATABASE_POOL_MAX||10)){
+  return {
+    connectionString,
+    ssl:process.env.PGSSLMODE==="disable" ? false : (connectionString.includes("sslmode=require") ? {rejectUnauthorized:false} : undefined),
+    max,
+    idleTimeoutMillis:30000,
+    connectionTimeoutMillis:Number(process.env.DATABASE_CONNECTION_TIMEOUT_MS||10000)
+  };
+}
+
 class Store {
   constructor(options){
     this.databaseUrl=options.databaseUrl;
+    this.migrationDatabaseUrl=options.migrationDatabaseUrl;
     this.root=options.root;
     this.dataDirectory=options.dataDirectory;
     this.production=options.production;
-    this.pool=this.databaseUrl ? new Pool({
-      connectionString:this.databaseUrl,
-      ssl:process.env.PGSSLMODE==="disable" ? false : (this.databaseUrl.includes("sslmode=require") ? {rejectUnauthorized:false} : undefined),
-      max:Number(process.env.DATABASE_POOL_MAX||10),
-      idleTimeoutMillis:30000,
-      connectionTimeoutMillis:Number(process.env.DATABASE_CONNECTION_TIMEOUT_MS||10000)
-    }) : null;
+    this.pool=this.databaseUrl ? new Pool(poolOptions(this.databaseUrl)) : null;
   }
 
   async initialize(){
@@ -26,11 +31,18 @@ class Store {
       await fs.promises.mkdir(this.dataDirectory,{recursive:true});
       return {mode:"json",persistent:false};
     }
-    await this.migrate();
+    const migrationPool=this.migrationDatabaseUrl && this.migrationDatabaseUrl!==this.databaseUrl
+      ? new Pool(poolOptions(this.migrationDatabaseUrl,1))
+      : this.pool;
+    try{
+      await this.migrate(migrationPool);
+    }finally{
+      if(migrationPool!==this.pool) await migrationPool.end();
+    }
     return {mode:"postgres",persistent:true};
   }
 
-  async migrate(){
+  async migrate(pool=this.pool){
     const sql=[
       `CREATE TABLE IF NOT EXISTS schema_migrations (version INTEGER PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())`,
       `CREATE TABLE IF NOT EXISTS users (
@@ -89,7 +101,7 @@ class Store {
         created_at TIMESTAMPTZ NOT NULL DEFAULT now()
       )`
     ];
-    const client=await this.pool.connect();
+    const client=await pool.connect();
     try{
       await client.query("BEGIN");
       for(const statement of sql) await client.query(statement);

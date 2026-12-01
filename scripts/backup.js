@@ -7,7 +7,13 @@ async function main(){
   if(!process.env.DATABASE_URL){
     throw new Error("DATABASE_URL is required for PostgreSQL backup coordination.");
   }
-  const store=new Store({databaseUrl:process.env.DATABASE_URL,root,dataDirectory,production:process.env.NODE_ENV==="production"});
+  const store=new Store({
+    databaseUrl:process.env.DATABASE_URL,
+    migrationDatabaseUrl:process.env.DATABASE_URL_UNPOOLED,
+    root,
+    dataDirectory,
+    production:process.env.NODE_ENV==="production"
+  });
   await store.initialize();
   const backup=await store.backupJsonBeforeMigration();
   console.log(`JSON backup created: ${backup}`);

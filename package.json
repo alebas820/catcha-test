@@ -6,15 +6,15 @@
     "node": ">=22 <27"
   },
   "scripts": {
-    "start": "node server.js",
+    "build": "node --check server.js && node --check db-store.js && node --check app.js && node --check admin.js && node --check login.js && node --check scripts/load-env.js && node --check scripts/migrate.js && node --check scripts/backup.js && node --check test/phase1-store.test.js",
+    "start": "node -r ./scripts/load-env.js server.js",
     "test": "node --test",
-    "migrate": "node scripts/migrate.js",
-    "backup": "node scripts/backup.js"
+    "migrate": "node -r ./scripts/load-env.js scripts/migrate.js",
+    "backup": "node -r ./scripts/load-env.js scripts/backup.js"
   },
   "dependencies": {
-    "pg": "^8.16.3"
-  },
-  "dependencies": {
+    "@neon/config": "^1.14.13",
+    "@neon/env": "^2.1.16",
     "pg": "^8.23.1"
   }
 }
