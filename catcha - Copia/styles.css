@@ -1097,3 +1097,269 @@ body:before{
 .save-button.is-saved{background:#73ffe0!important;color:#061318!important}
 /* Footer glass strip */
 .site-footer{background:rgba(7,9,15,.6)!important;backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-top:1px solid rgba(255,255,255,.08)!important}
+
+/* Neutral dark finish: improve contrast while preserving the Apple glass layout. */
+:root {
+  --bg: #080808;
+  --bg-elev: #111111;
+  --bg-soft: #171717;
+  --paper: #080808;
+  --panel: rgba(17, 17, 18, 0.96);
+  --panel-strong: #151515;
+  --panel-soft: #101010;
+  --ink: #f7f7f8;
+  --text: #f7f7f8;
+  --muted: #c3c3c8;
+  --line: rgba(255, 255, 255, 0.12);
+  --green: #d7d7da;
+  --green-strong: #f1f1f3;
+}
+
+html,
+body {
+  background: #080808 !important;
+  color: #f7f7f8 !important;
+}
+
+body:before {
+  display: none;
+}
+
+.announcement,
+.site-header,
+.stats-strip,
+.saved-toolbar,
+.data-notice,
+.closing-banner,
+.site-footer,
+.main-nav {
+  background: rgba(10, 10, 11, 0.94) !important;
+  color: #c3c3c8 !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+.business-card,
+.tool-card,
+.saved-stat,
+.tool-company-panel,
+.modal-card,
+.detail-contact,
+.art-note,
+.output-box,
+.saved-empty,
+.ai-privacy-note,
+.closing-banner,
+.account-popover,
+.pagination-button,
+.detail-top {
+  background: #111112 !important;
+  border-color: rgba(255, 255, 255, 0.13) !important;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.55), inset 0 1px rgba(255, 255, 255, 0.07) !important;
+}
+
+.business-card:hover,
+.tool-card:hover {
+  background: #181819 !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+.eyebrow,
+.hero-copy > p,
+.section-heading > p,
+.saved-heading p,
+.tools-title p,
+.step p,
+.tool-card > p,
+.ai-privacy-note,
+.data-disclaimer,
+.detail-content p,
+.detail-content li,
+.business-description,
+.business-location,
+.business-signals,
+.tool-card .micro-note,
+.saved-toolbar p,
+.saved-sync-status,
+.location-status,
+.directory-meta span,
+.no-public-contact,
+.field-hint,
+.form-message,
+.intro,
+.footer-credit,
+.site-footer,
+.profile-detail strong,
+.profile-detail span,
+.crm-fields label,
+.receipt-checklist,
+.first-client-checklist label,
+.proposal-includes label,
+.tool-company-context {
+  color: #c3c3c8 !important;
+}
+
+.hero h1,
+.hero h1 span,
+.section-heading h2,
+.section-heading h2 span,
+.how-heading h2,
+.how-heading h2 span,
+.saved-heading h1,
+.saved-heading h1 span,
+.tools-title h1,
+.tools-title h1 span,
+.tool-card h2,
+.step h3,
+.business-info h3,
+.saved-toolbar h2,
+.saved-empty strong,
+.modal-card h2,
+.detail-content h3,
+.account-popover strong,
+.brand,
+.nav-link.active,
+.nav-link:hover {
+  color: #f7f7f8 !important;
+}
+
+.eyebrow-line {
+  background: #d0d0d4 !important;
+}
+
+.brand-mark,
+.live-dot,
+.status-light {
+  background: #f5f5f7 !important;
+  color: #080808 !important;
+  box-shadow: none !important;
+}
+
+.nav-link,
+.nav-count,
+.nav-count span,
+.tool-label,
+.tool-company-label,
+.tool-context-label,
+.tool-card > label,
+.panel-number,
+.user-count,
+.tools-section-heading,
+.tools-section-heading span:first-child,
+.account-popover-label,
+.business-contacts a,
+.osm-source-link,
+.public-contacts a,
+.photo-attribution,
+.live-data-symbol,
+.saved-stat-icon,
+.saved-empty > span,
+.logout-message,
+.ai-privacy-note strong,
+.data-notice strong {
+  color: #e4e4e7 !important;
+}
+
+.nav-count,
+.tool-icon,
+.live-data-symbol,
+.saved-stat-icon {
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  background: #1a1a1b !important;
+  box-shadow: none !important;
+}
+
+.login-button,
+.filter-button,
+.sort-button,
+.copy-output-button,
+.location-button,
+.button,
+.card-actions button,
+.action-contact,
+.action-later,
+.saved-filter,
+.pagination-button,
+.save-button,
+.account-toggle,
+.submit-button,
+.verification-links .button {
+  background: #171719 !important;
+  color: #f7f7f8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+}
+
+.button-dark,
+.button-outline,
+.login-button:hover,
+.filter-button:hover,
+.sort-button:hover,
+.copy-output-button:hover,
+.card-actions button:hover,
+.saved-filter:hover,
+.pagination-button:hover,
+.account-toggle:hover {
+  background: #222224 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+.action-contact.selected,
+.action-later.selected,
+.save-button.is-saved,
+.saved-filter.active,
+.pagination-button.current {
+  background: #f1f1f3 !important;
+  color: #080808 !important;
+  border-color: #f1f1f3 !important;
+}
+
+.search-field,
+.select-field,
+.tool-company-select,
+.tool-card input,
+.tool-card select,
+.tool-card textarea,
+.tool-context-input,
+.form-grid input,
+.login-form > input,
+.crm-fields input,
+.crm-fields select,
+.crm-fields textarea {
+  background: #0d0d0e !important;
+  color: #f7f7f8 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.search-field input,
+.select-field input,
+.tool-card input::placeholder,
+.tool-card textarea::placeholder,
+.tool-context-input::placeholder,
+.crm-fields textarea::placeholder {
+  color: #b1b1b6 !important;
+}
+
+select,
+select option,
+input,
+textarea {
+  color-scheme: dark;
+}
+
+.search-field:focus-within,
+.select-field:focus-within,
+.tool-card input:focus,
+.tool-card select:focus,
+.tool-card textarea:focus,
+.tool-context-input:focus,
+.crm-fields input:focus,
+.crm-fields select:focus,
+.crm-fields textarea:focus {
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07) !important;
+}
+
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.78) !important;
+}

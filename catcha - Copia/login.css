@@ -319,3 +319,89 @@ form input:focus{
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.12)!important;
 }
+
+/* Neutral dark palette: keep Apple-style glass, remove competing accent colors. */
+:root {
+  --bg: #080808;
+  --bg-elev: #101010;
+  --panel: #111111;
+  --panel-strong: #151515;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #f7f7f8;
+  --muted: #c3c3c8;
+}
+
+html,
+body {
+  background: #080808 !important;
+}
+
+body:before {
+  display: none;
+}
+
+.login-panel {
+  background: rgba(17, 17, 18, 0.97) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72), inset 0 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+.eyebrow,
+.intro,
+.no-signup,
+footer,
+.discord-copy small,
+.discord-arrow,
+form label {
+  color: #c3c3c8 !important;
+}
+
+h1 span {
+  color: #d2d2d6 !important;
+}
+
+.brand,
+.submit-button,
+.discord-button,
+.form-message {
+  color: #f7f7f8 !important;
+}
+
+form input {
+  background: #0d0d0e !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f7f7f8 !important;
+}
+
+form input::placeholder {
+  color: #a3a3a8 !important;
+}
+
+form input:focus {
+  background: #121213 !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07) !important;
+}
+
+.submit-button,
+.discord-button {
+  background: #171719 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.submit-button:hover,
+.discord-button:hover {
+  background: #202022 !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+}
+
+.status-light {
+  background: #cfcfd3 !important;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.08) !important;
+}
+
+.discord-mark {
+  background: #29292b !important;
+  color: #f7f7f8 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
