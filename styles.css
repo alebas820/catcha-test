@@ -2085,3 +2085,120 @@ main {
     grid-template-columns: 105px 30px 1fr;
   }
 }
+
+/* Catcha 2.0: eliminate legacy white surfaces from the SaaS shell. */
+main,
+.hero,
+.stats-strip,
+.directory,
+.how-section,
+.closing-banner,
+.site-footer {
+  background-color: #09090b !important;
+  color: #f5f5f7 !important;
+}
+
+.hero {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 72px clamp(24px, 5vw, 72px) 36px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.stats-strip {
+  width: auto;
+  max-width: none;
+  margin: 18px clamp(24px, 5vw, 72px) 0;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  background: #141418 !important;
+}
+
+.directory {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 72px clamp(24px, 5vw, 72px) 80px;
+}
+
+.how-section {
+  width: 100%;
+  margin: 0;
+  padding: 72px clamp(24px, 5vw, 72px);
+  border: 0 !important;
+  border-top: 1px solid rgba(255,255,255,.08) !important;
+  border-bottom: 1px solid rgba(255,255,255,.08) !important;
+  background: #0d0d10 !important;
+}
+
+.how-section .step {
+  background: #141418 !important;
+  border-color: rgba(255,255,255,.08) !important;
+  color: #f5f5f7 !important;
+}
+
+.closing-banner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255,255,255,.08) !important;
+  background: #111114 !important;
+}
+
+.site-footer {
+  width: 100%;
+  min-height: 90px;
+  margin: 0;
+  padding: 28px clamp(24px, 5vw, 72px);
+  border-top: 1px solid rgba(255,255,255,.08) !important;
+  background: #09090b !important;
+  color: #a1a1aa !important;
+}
+
+.section-heading h2,
+.how-heading h2,
+.hero h1,
+.how-section h3,
+.step p,
+.section-heading > p,
+.directory-meta,
+.directory-meta strong,
+.directory-meta span,
+.data-disclaimer,
+.empty-state,
+.empty-state strong,
+.empty-state p {
+  color: #f5f5f7 !important;
+}
+
+.section-heading > p,
+.step p,
+.directory-meta span,
+.data-disclaimer,
+.empty-state p {
+  color: #a1a1aa !important;
+}
+
+.data-notice,
+.location-status,
+.data-disclaimer {
+  color: #c3c3c8 !important;
+}
+
+@media (max-width: 680px) {
+  .hero,
+  .directory,
+  .how-section,
+  .closing-banner,
+  .site-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .stats-strip {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+}
