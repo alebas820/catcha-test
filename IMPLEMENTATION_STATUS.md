@@ -26,6 +26,18 @@
 - `/login` verificato: restituisce HTTP 200 e l'interfaccia viene caricata.
 - Test dedicati aggiunti in `test/phase1-store.test.js` per fallback JSON e requisito PostgreSQL in produzione.
 
+## Fase 2 - Interfaccia
+
+- Shell SaaS reale aggiunta all'app autenticata.
+- Sidebar laterale con sezioni Workspace, Strumenti AI, Business e Account.
+- Topbar con titolo pagina, ricerca globale, notifiche, azioni rapide e avatar utente.
+- Sidebar comprimibile su desktop e menu mobile responsive.
+- Dashboard personale aggiunta come pagina iniziale.
+- KPI reali collegati alla lista CRM: attività salvate, da contattare, in trattativa e ricavi stimati.
+- Funnel commerciale, attività recenti e azioni rapide aggiunti.
+- Navigazione hash tra Dashboard, Esplora, Lista e Strumenti.
+- `Ctrl+K` / `Cmd+K` apre la ricerca globale.
+
 ## Prossima fase
 
 - Stabilizzare fondamenti e test, quindi procedere con il design system, sidebar e dashboard.

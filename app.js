@@ -438,6 +438,7 @@ function renderSavedBusinesses() {
     ? "Prova un altro filtro oppure sposta un'attività da una lista all'altra."
     : "Quando trovi un'attività interessante, aggiungila a “Da contattare” oppure mettila “Per dopo”.";
   renderCards(visible,"saved-business-grid");
+  updateDashboard();
 }
 
 function updateToolCompanyContext() {
@@ -1111,6 +1112,9 @@ async function loadAccountUsername() {
     if (typeof account.username !== "string" || !account.username.trim()) throw new Error("Il server non ha restituito lo username.");
     username.textContent = account.username;
     document.getElementById("admin-link").hidden = account.isAdmin !== true;
+    document.getElementById("sidebar-admin-link").hidden = account.isAdmin !== true;
+    document.getElementById("dashboard-username").textContent = account.username;
+    document.getElementById("topbar-avatar").textContent = account.username.charAt(0).toUpperCase();
   } catch {
     username.textContent = "Non disponibile";
     status.textContent = "Impossibile caricare lo username. Ricarica la pagina.";
@@ -1252,26 +1256,134 @@ document.querySelectorAll(".saved-filter").forEach(button => button.addEventList
 }));
 function viewFromHash() {
   const target = location.hash.slice(1);
-  return document.getElementById(target)?.dataset.appPage || "explore";
+  const map = {
+    dashboard:"dashboard",
+    esplora:"explore",
+    salvati:"saved",
+    strumenti:"tools",
+    mappa:"explore",
+    crm:"saved",
+    calendario:"tools",
+    ai:"tools",
+    finanze:"dashboard",
+    documenti:"tools",
+    academy:"tools",
+    impostazioni:"dashboard"
+  };
+  return map[target] || (document.getElementById(target)?.dataset.appPage || "dashboard");
+}
+
+function formatEuro(value) {
+  return new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(value);
+}
+
+function updateDashboard() {
+  const entries = Object.values(savedBusinesses);
+  const counts = {
+    contact:entries.filter(item => progress[item.id] === "contact").length,
+    later:entries.filter(item => progress[item.id] === "later").length,
+    contacted:entries.filter(item => progress[item.id] === "contacted").length,
+    negotiating:entries.filter(item => progress[item.id] === "negotiating").length,
+    won:entries.filter(item => progress[item.id] === "won").length
+  };
+  const revenue = entries.reduce((total,item) => total + (Number.isFinite(item.projectPrice) ? item.projectPrice : 0),0);
+  document.getElementById("kpi-saved").textContent = String(entries.length);
+  document.getElementById("kpi-contact").textContent = String(counts.contact);
+  document.getElementById("kpi-negotiating").textContent = String(counts.negotiating);
+  document.getElementById("kpi-revenue").textContent = formatEuro(revenue);
+  document.getElementById("funnel-contact").textContent = String(counts.contact);
+  document.getElementById("funnel-contacted").textContent = String(counts.contacted);
+  document.getElementById("funnel-negotiating").textContent = String(counts.negotiating);
+  document.getElementById("funnel-won").textContent = String(counts.won);
+  const maximum = Math.max(1,entries.length);
+  document.getElementById("funnel-contact-bar").style.width = `${Math.min(100,counts.contact / maximum * 100)}%`;
+  document.getElementById("funnel-contacted-bar").style.width = `${Math.min(100,counts.contacted / maximum * 100)}%`;
+  document.getElementById("funnel-negotiating-bar").style.width = `${Math.min(100,counts.negotiating / maximum * 100)}%`;
+  document.getElementById("funnel-won-bar").style.width = `${Math.min(100,counts.won / maximum * 100)}%`;
+  const recent = entries.slice(-4).reverse();
+  const container = document.getElementById("recent-opportunities");
+  container.innerHTML = recent.length ? recent.map(item => {
+    const status = progress[item.id] || "later";
+    const label = status === "won" ? "Chiusa" : status === "negotiating" ? "Trattativa" : status === "contacted" ? "Contattata" : "Da contattare";
+    return `<div class="recent-opportunity"><span class="recent-opportunity-icon">⌖</span><div><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.category || item.city || "Attività locale")}</small></div><b>${label}</b></div>`;
+  }).join("") : "<p>Cerca attività per iniziare a costruire la tua pipeline.</p>";
+  document.getElementById("saved-sidebar-count").textContent = String(entries.length);
+  document.getElementById("saved-nav-count").textContent = String(entries.length);
+  const date = new Intl.DateTimeFormat("it-IT",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
+  document.getElementById("dashboard-date").textContent = date;
+}
+
+function escapeHtml(value) {
+  return String(value || "").replace(/[&<>"']/g,char => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;" }[char]));
 }
 
 function setAppPage(view, scroll = false) {
-  const nextView = ["explore","saved","tools"].includes(view) ? view : "explore";
+  const alias = {map:"explore",crm:"saved",calendar:"tools",ai:"tools",finance:"dashboard",documents:"tools",academy:"tools",settings:"dashboard"};
+  const nextView = alias[view] || (["dashboard","explore","saved","tools"].includes(view) ? view : "dashboard");
   const changed = document.body.dataset.appPage !== nextView;
   document.body.dataset.appPage = nextView;
   document.querySelectorAll("[data-app-page]").forEach(section => {
     section.hidden = section.dataset.appPage !== nextView;
+  });
+  document.querySelectorAll(".sidebar-link[data-view],.nav-link[data-view]").forEach(link => {
+    const linkView = alias[link.dataset.view] || link.dataset.view;
+    link.classList.toggle("active",linkView === nextView);
   });
   document.querySelectorAll(".nav-link[data-view]").forEach(link => {
     link.classList.toggle("active",link.dataset.view === nextView);
   });
   if (nextView === "saved") renderSavedBusinesses();
   if (nextView === "tools") populateToolBusinesses();
+  if (nextView === "dashboard") updateDashboard();
+  const titles = {dashboard:["WORKSPACE","Dashboard"],explore:["WORKSPACE","Esplora attività"],saved:["WORKSPACE","La mia lista"],tools:["STRUMENTI AI","Website Studio"]};
+  const title=titles[nextView]||titles.dashboard;
+  document.getElementById("topbar-eyebrow").textContent=title[0];
+  document.getElementById("topbar-title").textContent=title[1];
+  document.title=`${title[1]} — Catcha`;
+  history.replaceState(null,"",`#${nextView === "dashboard" ? "dashboard" : nextView === "explore" ? "esplora" : nextView === "saved" ? "salvati" : "strumenti"}`);
   if (scroll && changed) window.scrollTo({top:0,behavior:"smooth"});
 }
 
-document.querySelectorAll(".nav-link[data-view]").forEach(link => link.addEventListener("click", () => setAppPage(link.dataset.view,true)));
+document.querySelectorAll(".sidebar-link[data-view],.nav-link[data-view],.account-setting-link[data-view]").forEach(link => link.addEventListener("click", () => setAppPage(link.dataset.view,true)));
 window.addEventListener("hashchange", () => setAppPage(viewFromHash(),true));
+
+document.getElementById("sidebar-collapse").addEventListener("click",event=>{
+  document.body.classList.toggle("sidebar-collapsed");
+  event.currentTarget.textContent=document.body.classList.contains("sidebar-collapsed")?"›":"‹";
+  event.currentTarget.setAttribute("aria-expanded",String(!document.body.classList.contains("sidebar-collapsed")));
+});
+document.getElementById("mobile-sidebar-toggle").addEventListener("click",()=>{
+  document.body.classList.toggle("mobile-nav-open");
+});
+document.getElementById("sidebar-backdrop").addEventListener("click",()=>{
+  document.body.classList.remove("mobile-nav-open");
+});
+document.querySelectorAll("[data-view-action]").forEach(button=>{
+  button.addEventListener("click",()=>setAppPage(button.dataset.viewAction,true));
+});
+document.getElementById("dashboard-search").addEventListener("click",()=>setAppPage("explore",true));
+document.getElementById("dashboard-create-quote").addEventListener("click",()=>setAppPage("tools",true));
+document.getElementById("quick-action").addEventListener("click",()=>setAppPage("explore",true));
+document.getElementById("global-search-input").addEventListener("keydown",event=>{
+  if(event.key==="Enter"){
+    const query=event.currentTarget.value.trim();
+    if(!query)return;
+    setAppPage("explore",true);
+    const search=document.getElementById("search-input");
+    if(search){
+      search.value=query;
+      search.dispatchEvent(new Event("input",{bubbles:true}));
+    }
+  }
+});
+document.addEventListener("keydown",event=>{
+  if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="k"){
+    event.preventDefault();
+    document.getElementById("global-search-input").focus();
+  }
+  if(event.key==="Escape")document.body.classList.remove("mobile-nav-open");
+});
+document.getElementById("sidebar-logout-button").addEventListener("click",()=>document.getElementById("logout-button").click());
 setupLogout();
 setupReceipt();
 setupProposal();

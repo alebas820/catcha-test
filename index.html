@@ -10,6 +10,44 @@
     <script src="/app.js" defer></script>
   </head>
   <body>
+    <aside class="saas-sidebar" id="saas-sidebar" aria-label="Navigazione Catcha">
+      <div class="sidebar-brand-row">
+        <a class="saas-brand" href="#dashboard" aria-label="Catcha Dashboard"><span class="brand-mark">c.</span><span class="brand-word">catcha</span></a>
+        <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-label="Comprimi sidebar" aria-expanded="true">‹</button>
+      </div>
+      <nav class="sidebar-nav">
+        <p class="sidebar-label">WORKSPACE</p>
+        <a class="sidebar-link active" href="#dashboard" data-view="dashboard"><span class="sidebar-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+        <a class="sidebar-link" href="#esplora" data-view="explore"><span class="sidebar-icon" aria-hidden="true">⌕</span><span>Esplora attività</span></a>
+        <a class="sidebar-link" href="#mappa" data-view="map"><span class="sidebar-icon" aria-hidden="true">⌖</span><span>Mappa opportunità</span></a>
+        <a class="sidebar-link" href="#salvati" data-view="saved"><span class="sidebar-icon" aria-hidden="true">◎</span><span>La mia lista</span><b class="sidebar-count" id="saved-sidebar-count">0</b></a>
+        <a class="sidebar-link" href="#crm" data-view="crm"><span class="sidebar-icon" aria-hidden="true">▦</span><span>CRM Pipeline</span></a>
+        <a class="sidebar-link" href="#calendario" data-view="calendar"><span class="sidebar-icon" aria-hidden="true">□</span><span>Calendario</span></a>
+        <p class="sidebar-label">STRUMENTI AI</p>
+        <a class="sidebar-link" href="#ai" data-view="ai"><span class="sidebar-icon" aria-hidden="true">✦</span><span>Catcha AI</span></a>
+        <a class="sidebar-link" href="#strumenti" data-view="tools"><span class="sidebar-icon" aria-hidden="true">◇</span><span>Website Studio</span></a>
+        <p class="sidebar-label">BUSINESS</p>
+        <a class="sidebar-link" href="#finanze" data-view="finance"><span class="sidebar-icon" aria-hidden="true">€</span><span>Finanze</span></a>
+        <a class="sidebar-link" href="#documenti" data-view="documents"><span class="sidebar-icon" aria-hidden="true">▤</span><span>Documenti</span></a>
+        <a class="sidebar-link" href="#academy" data-view="academy"><span class="sidebar-icon" aria-hidden="true">△</span><span>Catcha Academy</span></a>
+      </nav>
+      <div class="sidebar-account">
+        <a class="sidebar-link" id="sidebar-admin-link" href="/admin" hidden><span class="sidebar-icon" aria-hidden="true">⚙</span><span>Amministrazione</span></a>
+        <button class="sidebar-link sidebar-logout" id="sidebar-logout-button" type="button"><span class="sidebar-icon" aria-hidden="true">↗</span><span>Esci</span></button>
+      </div>
+    </aside>
+    <button class="mobile-sidebar-toggle" id="mobile-sidebar-toggle" type="button" aria-label="Apri navigazione">☰</button>
+    <header class="saas-topbar">
+      <div class="topbar-title"><span id="topbar-eyebrow">WORKSPACE</span><strong id="topbar-title">Dashboard</strong></div>
+      <label class="global-search"><span aria-hidden="true">⌕</span><input id="global-search-input" type="search" placeholder="Cerca in Catcha…" autocomplete="off"><kbd>Ctrl K</kbd></label>
+      <div class="topbar-actions">
+        <span class="plan-badge">Starter</span>
+        <details class="notification-menu"><summary class="topbar-icon" aria-label="Centro notifiche">♢<span class="notification-dot"></span></summary><div class="notification-popover"><strong>Centro notifiche</strong><p>Nessuna notifica non letta.</p></div></details>
+        <button class="quick-action" id="quick-action" type="button" title="Azioni rapide">＋</button>
+        <details class="account-menu saas-account-menu"><summary class="topbar-avatar" id="topbar-avatar" aria-label="Menu account">C</summary><div class="account-popover"><span class="account-popover-label">USERNAME DI ACCESSO</span><strong id="account-username">Caricamento…</strong><a class="account-setting-link" href="#impostazioni" data-view="settings">Impostazioni account</a></div></details>
+      </div>
+    </header>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
     <div class="announcement"><span class="live-dot"></span> Il tuo talento digitale può fare la differenza, proprio qui.</div>
     <header class="site-header">
       <a class="brand" href="#" aria-label="Catcha, homepage"><span class="brand-mark">c.</span><span>catcha</span></a>
@@ -22,6 +60,48 @@
     </header>
 
     <main>
+      <section class="dashboard-page saas-page" id="dashboard" data-app-page="dashboard">
+        <div class="dashboard-heading">
+          <div>
+            <p class="dashboard-kicker" id="dashboard-date">—</p>
+            <h1>Buongiorno, <span id="dashboard-username">utente</span>.</h1>
+            <p>Il tuo business digitale, tutto sotto controllo.</p>
+          </div>
+          <div class="dashboard-heading-actions">
+            <button class="button dashboard-secondary-button" id="dashboard-search" type="button">⌕ Cerca attività</button>
+            <button class="button dashboard-primary-button" id="dashboard-create-quote" type="button">＋ Nuovo preventivo</button>
+          </div>
+        </div>
+        <div class="dashboard-kpis">
+          <article class="dashboard-kpi"><span>Attività salvate</span><strong id="kpi-saved">0</strong><small>Nel tuo CRM</small></article>
+          <article class="dashboard-kpi"><span>Da contattare</span><strong id="kpi-contact">0</strong><small>Pronte per il primo passo</small></article>
+          <article class="dashboard-kpi"><span>In trattativa</span><strong id="kpi-negotiating">0</strong><small>Opportunità aperte</small></article>
+          <article class="dashboard-kpi"><span>Ricavi stimati</span><strong id="kpi-revenue">0 €</strong><small>Da progetti salvati</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="dashboard-panel pipeline-panel">
+            <div class="dashboard-panel-heading"><div><span>CRM</span><h2>Funnel commerciale</h2></div><button type="button" data-view-action="saved">Apri lista ↗</button></div>
+            <div class="pipeline-list">
+              <div><span>Da contattare</span><b id="funnel-contact">0</b><i><em id="funnel-contact-bar"></em></i></div>
+              <div><span>Contattate</span><b id="funnel-contacted">0</b><i><em id="funnel-contacted-bar"></em></i></div>
+              <div><span>In trattativa</span><b id="funnel-negotiating">0</b><i><em id="funnel-negotiating-bar"></em></i></div>
+              <div><span>Chiuse / vinte</span><b id="funnel-won">0</b><i><em id="funnel-won-bar"></em></i></div>
+            </div>
+          </article>
+          <article class="dashboard-panel opportunity-panel">
+            <div class="dashboard-panel-heading"><div><span>OPPORTUNITÀ</span><h2>Attività recenti</h2></div><button type="button" data-view-action="explore">Esplora ↗</button></div>
+            <div class="recent-opportunities" id="recent-opportunities"><p>Cerca attività per iniziare a costruire la tua pipeline.</p></div>
+          </article>
+          <article class="dashboard-panel quick-panel">
+            <div class="dashboard-panel-heading"><div><span>AZIONI RAPIDE</span><h2>Continua da qui</h2></div></div>
+            <div class="quick-actions-grid">
+              <button type="button" data-view-action="explore"><span>⌕</span><strong>Cerca attività</strong><small>Trova nuovi clienti</small></button>
+              <button type="button" data-view-action="saved"><span>◎</span><strong>Gestisci lista</strong><small>Aggiorna la pipeline</small></button>
+              <button type="button" data-view-action="tools"><span>✦</span><strong>Strumenti AI</strong><small>Prepara una proposta</small></button>
+            </div>
+          </article>
+        </div>
+      </section>
       <section class="hero" id="esplora" data-app-page="explore">
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-line"></span> IL DIGITALE INCONTRA IL LOCALE</div>
